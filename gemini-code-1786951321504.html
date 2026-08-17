@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SB Home Appliances | Quality Water Heaters, Coolers & Washing Machines</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(1deg); }
+    }
+    .animate-float-1 { animation: float 5s ease-in-out infinite; }
+    .animate-float-2 { animation: float 6s ease-in-out infinite 1s; }
+    .animate-float-3 { animation: float 5.5s ease-in-out infinite 2s; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+  <!-- Announcement Banner -->
+  <div id="announcement-banner" class="bg-gradient-to-r from-red-700 via-amber-600 to-red-700 text-white text-xs md:text-sm font-bold text-center py-2 px-4 shadow-md flex items-center justify-center gap-2">
+    <i class="fa-solid font-bold fa-bullhorn animate-bounce"></i>
+    <span id="banner-text">SEASON COMING SOON! SPECIAL DISCOUNTS ON WATER HEATERS & ROOM AIR COOLERS</span>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-600 rounded-lg p-1 shadow-md flex items-center justify-center">
+          <span class="text-red-800 font-black text-xl tracking-tighter drop-shadow-sm">SB</span>
+        </div>
+        <div>
+          <h1 class="font-black text-xl tracking-tight text-red-900 leading-none">SB <span class="text-amber-600">APPLIANCES</span></h1>
+          <p class="text-[10px] text-slate-500 font-semibold tracking-wider uppercase">R.T.M Reg No: 153727-28</p>
+        </div>
+      </div>
+
+      <!-- Navigation, Track Order & Cart -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleTrackModal()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold px-3 py-2 rounded-lg flex items-center gap-1.5 transition-all">
+          <i class="fa-solid fa-truck-fast text-red-700"></i> Track Order
+        </button>
+        <button onclick="toggleCartModal()" class="relative bg-slate-100 hover:bg-slate-200 text-slate-800 p-2.5 rounded-full transition-all">
+          <i class="fa-solid fa-cart-shopping text-lg"></i>
+          <span id="cart-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner with Animations -->
+  <section class="relative bg-gradient-to-b from-amber-50 to-slate-100 overflow-hidden py-12 md:py-20 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div class="z-10 space-y-4 text-center lg:text-left">
+        <span class="inline-block bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full border border-amber-300">
+          Umer Electrical Industries
+        </span>
+        <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 leading-tight">
+          Beat The Season With <span class="text-red-700">Premium Home Appliances</span>
+        </h2>
+        <p class="text-slate-600 text-sm md:text-base max-w-lg mx-auto lg:mx-0">
+          Cloudy skies or hot summers, we have you covered. Explore Pakistan's trusted water heaters, room air coolers, and heavy-duty washing machines.
+        </p>
+        <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
+          <a href="#catalog" class="bg-red-700 hover:bg-red-800 text-white font-bold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all">
+            Shop Catalog
+          </a>
+          <a href="https://wa.me/923216478001" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-lg shadow-lg hover:shadow-xl transition-all flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Inquiry on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Animated Cover Visual Showcase -->
+      <div class="relative h-72 md:h-96 flex items-center justify-center">
+        <div class="absolute w-72 h-72 bg-amber-300/40 rounded-full filter blur-3xl"></div>
+        
+        <div class="absolute -top-2 left-4 md:left-12 bg-white p-3 rounded-xl shadow-xl border border-slate-100 animate-float-1 w-36 md:w-44 text-center">
+          <div class="h-24 md:h-32 bg-amber-50 rounded-lg flex items-center justify-center mb-2">
+            <i class="fa-solid fa-fire-flame-curved text-4xl text-amber-600"></i>
+          </div>
+          <span class="text-xs font-bold block text-slate-800">Water Heater / Geyser</span>
+          <span class="text-[10px] text-emerald-600 font-semibold">Gas & Electric</span>
+        </div>
+
+        <div class="absolute top-12 right-2 md:right-8 bg-white p-3 rounded-xl shadow-xl border border-slate-100 animate-float-2 w-36 md:w-44 text-center z-10">
+          <div class="h-24 md:h-32 bg-cyan-50 rounded-lg flex items-center justify-center mb-2">
+            <i class="fa-solid fa-snowflake text-4xl text-cyan-600"></i>
+          </div>
+          <span class="text-xs font-bold block text-slate-800">Room Air Cooler</span>
+          <span class="text-[10px] text-cyan-600 font-semibold">Ice Box Tech</span>
+        </div>
+
+        <div class="absolute bottom-2 left-1/3 bg-white p-3 rounded-xl shadow-xl border border-slate-100 animate-float-3 w-36 md:w-44 text-center z-20">
+          <div class="h-24 md:h-32 bg-blue-50 rounded-lg flex items-center justify-center mb-2">
+            <i class="fa-solid fa-shirt text-4xl text-blue-600"></i>
+          </div>
+          <span class="text-xs font-bold block text-slate-800">Washing Machine</span>
+          <span class="text-[10px] text-blue-600 font-semibold">Heavy Duty</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 py-12 flex-grow">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <h3 class="text-2xl font-bold text-slate-900">Available Products</h3>
+        <p class="text-sm text-slate-500">Official Factory Direct Prices from Gujranwala</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="filterCategory('All')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-red-700 text-white">All</button>
+        <button onclick="filterCategory('Water Heater')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300">Water Heaters</button>
+        <button onclick="filterCategory('Room Cooler')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300">Room Coolers</button>
+        <button onclick="filterCategory('Washing Machine')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300">Washing Machines</button>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <!-- Track Order Modal -->
+  <div id="track-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-xl shadow-2xl overflow-hidden">
+      <div class="p-4 bg-slate-900 text-white flex justify-between items-center">
+        <h3 class="font-bold text-sm uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-truck-fast text-amber-500"></i> Track Your Order Status
+        </h3>
+        <button onclick="toggleTrackModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Enter Order ID</label>
+          <div class="flex gap-2">
+            <input type="text" id="track-input" placeholder="e.g. ORD-123456" class="flex-grow border border-slate-300 rounded p-2 text-xs uppercase focus:ring-2 focus:ring-red-600 outline-none">
+            <button onclick="performOrderTrack()" class="bg-red-700 hover:bg-red-800 text-white text-xs font-bold px-4 py-2 rounded transition-all">
+              Track
+            </button>
+          </div>
+        </div>
+
+        <div id="track-result" class="hidden border-t border-slate-200 pt-3 space-y-2">
+          <!-- Dynamic Tracking Info -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-4 bg-slate-900 text-white flex justify-between items-center">
+        <h3 class="font-bold text-lg"><i class="fa-solid fa-bag-shopping mr-2"></i> Your Shopping Cart</h3>
+        <button onclick="toggleCartModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div id="cart-items" class="flex-grow overflow-y-auto p-4 space-y-4"></div>
+      <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-3">
+        <div class="flex justify-between font-bold text-lg">
+          <span>Total PKR:</span>
+          <span id="cart-total" class="text-red-700">Rs. 0</span>
+        </div>
+        <button onclick="openCheckoutModal()" class="w-full bg-red-700 hover:bg-red-800 text-white font-bold py-3 rounded-lg transition-all">
+          Proceed to Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg rounded-xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="p-4 bg-red-700 text-white flex justify-between items-center">
+        <h3 class="font-bold text-lg">Complete Your Order</h3>
+        <button onclick="closeCheckoutModal()" class="text-white hover:text-slate-200 text-xl">&times;</button>
+      </div>
+      <form id="checkout-form" onsubmit="submitOrder(event)" class="p-6 overflow-y-auto space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Full Name</label>
+          <input type="text" id="cust-name" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-red-600 outline-none" placeholder="e.g. Muhammad Ali">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone Number (Pakistan)</label>
+          <input type="tel" id="cust-phone" required class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-red-600 outline-none" placeholder="0321XXXXXXX">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Delivery Address</label>
+          <textarea id="cust-address" required rows="2" class="w-full border border-slate-300 rounded p-2.5 text-sm focus:ring-2 focus:ring-red-600 outline-none" placeholder="Full house/street address & city"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Payment Method</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="border border-slate-300 rounded p-3 flex items-center gap-2 cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="payment" value="Cash on Delivery" checked class="text-red-600">
+              <span class="text-xs font-bold">Cash on Delivery</span>
+            </label>
+            <label class="border border-slate-300 rounded p-3 flex items-center gap-2 cursor-pointer hover:bg-slate-50">
+              <input type="radio" name="payment" value="Pre-Payment (Bank/Easypaisa)" class="text-red-600">
+              <span class="text-xs font-bold">Pre-Payment</span>
+            </label>
+          </div>
+        </div>
+        <div class="pt-2">
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg text-sm shadow-md transition-all">
+            Place Order
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-amber-500 rounded flex items-center justify-center font-black text-red-900">SB</div>
+          <span class="font-bold text-white text-base">Umer Electrical Industries</span>
+        </div>
+        <p class="text-xs text-slate-400">Quality Guarantee: Premium Water Heating & Cooling Equipment Manufactured for durability.</p>
+        <p class="text-xs font-bold text-amber-400">R.T.M Registration No: 153727-28</p>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider">Contact & Factory Address</h4>
+        <p class="flex items-start gap-2 text-xs">
+          <i class="fa-solid fa-location-dot mt-0.5 text-red-500"></i>
+          <span>Factory / Address: G.T Road, Sanat Road, Gujranwala, Punjab, Pakistan</span>
+        </p>
+        <p class="flex items-center gap-2 text-xs">
+          <i class="fa-solid fa-phone text-emerald-500"></i>
+          <span>Sales / Inquiries: +92 321 6478001</span>
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <h4 class="text-white font-bold text-sm uppercase tracking-wider">Customer Support</h4>
+        <p class="text-xs text-slate-400">Direct instant assistance for bulk and retail buyers.</p>
+        <a href="https://wa.me/923216478001" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded text-xs transition-all">
+          <i class="fa-brands fa-whatsapp text-base"></i> Contact via WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="bg-slate-950 py-4 text-center text-xs text-slate-500 border-t border-slate-800">
+      &copy; SB Home Appliances. All rights reserved. Registered Trade Mark No: 153727-28.
+    </div>
+  </footer>
+
+  <script>
+    const initialProducts = [
+      { id: 1, name: "SB-6000 Room Air Cooler", category: "Room Cooler", price: 28500, stock: 12, img: "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=500&auto=format&fit=crop", desc: "Dust filtration, ice box technology, heavy motor." },
+      { id: 2, name: "SB Instant Water Heater", category: "Water Heater", price: 22000, stock: 8, img: "https://images.unsplash.com/photo-1542013936693-884638332954?w=500&auto=format&fit=crop", desc: "Instant heating, gas/electric dual power." },
+      { id: 3, name: "SB Heavy Duty Twin Washer", category: "Washing Machine", price: 34000, stock: 5, img: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=500&auto=format&fit=crop", desc: "Rust-free plastic body with powerful spinner." }
+    ];
+
+    function getProducts() {
+      return JSON.parse(localStorage.getItem("sb_products")) || initialProducts;
+    }
+
+    let cart = [];
+    let currentFilter = "All";
+
+    function renderProducts() {
+      const products = getProducts();
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = "";
+
+      const filtered = currentFilter === "All" ? products : products.filter(p => p.category === currentFilter);
+
+      if(filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 font-semibold">No products available in this category.</div>`;
+        return;
+      }
+
+      filtered.forEach(product => {
+        const outOfStock = product.stock <= 0;
+        grid.innerHTML += `
+          <div class="bg-white rounded-xl shadow-sm hover:shadow-md border border-slate-200 overflow-hidden flex flex-col transition-all">
+            <div class="h-48 bg-slate-100 relative overflow-hidden">
+              <img src="${product.img}" alt="${product.name}" class="w-full h-full object-cover">
+              ${outOfStock ? '<span class="absolute top-2 right-2 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded">Out of Stock</span>' : `<span class="absolute top-2 right-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-1 rounded">${product.stock} Available</span>`}
+            </div>
+            <div class="p-4 flex-grow flex flex-col justify-between space-y-3">
+              <div>
+                <span class="text-[10px] font-bold text-amber-600 uppercase tracking-wide">${product.category}</span>
+                <h4 class="font-bold text-slate-800 text-base leading-snug">${product.name}</h4>
+                <p class="text-xs text-slate-500 line-clamp-2 mt-1">${product.desc}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                <div>
+                  <span class="text-xs text-slate-400 block">Price</span>
+                  <span class="font-black text-red-700 text-lg">Rs. ${product.price.toLocaleString()}</span>
+                </div>
+                <button onclick="addToCart(${product.id})" ${outOfStock ? 'disabled' : ''} class="${outOfStock ? 'bg-slate-300 cursor-not-allowed' : 'bg-red-700 hover:bg-red-800'} text-white text-xs font-bold px-4 py-2 rounded-lg transition-all">
+                  ${outOfStock ? 'Sold Out' : 'Add to Cart'}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterCategory(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = "cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 hover:bg-slate-300";
+      });
+      event.target.className = "cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-red-700 text-white";
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const products = getProducts();
+      const product = products.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+
+      if(existing) {
+        if(existing.qty < product.stock) {
+          existing.qty++;
+        } else {
+          alert("Maximum available stock reached for this product.");
+        }
+      } else {
+        cart.push({...product, qty: 1});
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById("cart-count").innerText = cart.reduce((acc, i) => acc + i.qty, 0);
+      const container = document.getElementById("cart-items");
+      container.innerHTML = "";
+
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        container.innerHTML += `
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h5 class="text-xs font-bold text-slate-800">${item.name}</h5>
+              <p class="text-xs text-red-700 font-semibold">Rs. ${item.price.toLocaleString()} x ${item.qty}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 bg-slate-100 text-xs font-bold rounded">-</button>
+              <span class="text-xs font-bold">${item.qty}</span>
+              <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 bg-slate-100 text-xs font-bold rounded">+</button>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById("cart-total").innerText = `Rs. ${total.toLocaleString()}`;
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      const product = getProducts().find(p => p.id === id);
+      if(item) {
+        item.qty += delta;
+        if(item.qty > product.stock) item.qty = product.stock;
+        if(item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function toggleCartModal() { document.getElementById("cart-modal").classList.toggle("hidden"); }
+    function toggleTrackModal() { document.getElementById("track-modal").classList.toggle("hidden"); }
+
+    function openCheckoutModal() {
+      if(cart.length === 0) return alert("Cart is empty!");
+      toggleCartModal();
+      document.getElementById("checkout-modal").classList.remove("hidden");
+    }
+
+    function closeCheckoutModal() { document.getElementById("checkout-modal").classList.add("hidden"); }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const order = {
+        id: "ORD-" + Math.floor(100000 + Math.random() * 900000),
+        customer: document.getElementById("cust-name").value,
+        phone: document.getElementById("cust-phone").value,
+        address: document.getElementById("cust-address").value,
+        payment: document.querySelector('input[name="payment"]:checked').value,
+        paidStatus: "Unpaid",
+        items: cart,
+        total: cart.reduce((acc, i) => acc + (i.price * i.qty), 0),
+        status: "Order Received - Pending Review",
+        date: new Date().toLocaleString()
+      };
+
+      let products = getProducts();
+      cart.forEach(c => {
+        let p = products.find(prod => prod.id === c.id);
+        if(p) p.stock = Math.max(0, p.stock - c.qty);
+      });
+      localStorage.setItem("sb_products", JSON.stringify(products));
+
+      let orders = JSON.parse(localStorage.getItem("sb_orders")) || [];
+      orders.unshift(order);
+      localStorage.setItem("sb_orders", JSON.stringify(orders));
+
+      alert(`Order Placed Successfully!\n\nYour Order Tracking ID: ${order.id}\nKeep this ID to track your status.`);
+      cart = [];
+      updateCartUI();
+      closeCheckoutModal();
+      renderProducts();
+    }
+
+    function performOrderTrack() {
+      const id = document.getElementById("track-input").value.trim().toUpperCase();
+      const resultBox = document.getElementById("track-result");
+      const orders = JSON.parse(localStorage.getItem("sb_orders")) || [];
+      const order = orders.find(o => o.id === id);
+
+      resultBox.classList.remove("hidden");
+      if(!order) {
+        resultBox.innerHTML = `<p class="text-xs text-red-600 font-bold">No order found with ID "${id}". Please check your Order ID.</p>`;
+        return;
+      }
+
+      resultBox.innerHTML = `
+        <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-slate-700">${order.id}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded ${order.paidStatus === 'Paid' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${order.paidStatus}</span>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold text-red-700"><i class="fa-solid fa-location-arrow mr-1"></i>Status: ${order.status}</p>
+            <p class="text-[11px] text-slate-500">Customer: ${order.customer}</p>
+            <p class="text-[11px] text-slate-500">Total: Rs. ${order.total.toLocaleString()}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function loadBanner() {
+      const banner = localStorage.getItem("sb_banner_text");
+      if(banner) document.getElementById("banner-text").innerText = banner;
+    }
+
+    if(!localStorage.getItem("sb_products")) {
+      localStorage.setItem("sb_products", JSON.stringify(initialProducts));
+    }
+    loadBanner();
+    renderProducts();
+  </script>
+</body>
+</html>

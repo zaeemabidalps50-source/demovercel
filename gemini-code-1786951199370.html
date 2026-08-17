@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SB Admin Management Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Admin Top Bar -->
+  <header class="bg-slate-900 text-white py-4 px-6 shadow-md flex justify-between items-center">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 bg-amber-500 rounded font-black text-red-900 flex items-center justify-center">SB</div>
+      <div>
+        <h1 class="font-bold text-base leading-tight">Admin Portal</h1>
+        <p class="text-[10px] text-slate-400">SB Home Appliances Store Control</p>
+      </div>
+    </div>
+    <span class="text-xs bg-emerald-600/20 text-emerald-400 font-bold px-3 py-1 rounded-full border border-emerald-500/30">
+      <i class="fa-solid fa-circle text-[8px] mr-1"></i> Live Portal
+    </span>
+  </header>
+
+  <!-- Main Content Layout -->
+  <div class="max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 flex-grow">
+    
+    <!-- Left Column: Add Product & Banner Control -->
+    <div class="space-y-6">
+      
+      <!-- Banner & Announcement Control -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <h2 class="font-bold text-slate-900 text-sm uppercase tracking-wider mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-bullhorn text-amber-600"></i> Top Banner Announcement
+        </h2>
+        <div class="space-y-3">
+          <input type="text" id="banner-input" class="w-full border border-slate-300 rounded p-2 text-xs focus:ring-2 focus:ring-red-600 outline-none" placeholder="e.g. SEASON COMING SOON!">
+          <button onclick="updateBanner()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 rounded text-xs transition-all">
+            Update Banner Text
+          </button>
+        </div>
+      </div>
+
+      <!-- Add New Product Card -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <h2 class="font-bold text-slate-900 text-sm uppercase tracking-wider mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-plus-circle text-red-700"></i> Add New Product
+        </h2>
+
+        <form id="add-product-form" onsubmit="handleAddProduct(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Product Title</label>
+            <input type="text" id="p-title" required class="w-full border border-slate-300 rounded p-2 text-xs outline-none focus:ring-2 focus:ring-red-600" placeholder="e.g. SB-2000 Room Cooler">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+              <select id="p-cat" class="w-full border border-slate-300 rounded p-2 text-xs outline-none focus:ring-2 focus:ring-red-600">
+                <option value="Water Heater">Water Heater</option>
+                <option value="Room Cooler">Room Cooler</option>
+                <option value="Washing Machine">Washing Machine</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Price (PKR)</label>
+              <input type="number" id="p-price" required class="w-full border border-slate-300 rounded p-2 text-xs outline-none focus:ring-2 focus:ring-red-600" placeholder="25000">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Available Stock Qty</label>
+            <input type="number" id="p-stock" required class="w-full border border-slate-300 rounded p-2 text-xs outline-none focus:ring-2 focus:ring-red-600" placeholder="10">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Description / Specs</label>
+            <textarea id="p-desc" rows="2" class="w-full border border-slate-300 rounded p-2 text-xs outline-none focus:ring-2 focus:ring-red-600" placeholder="Key features, tank capacity, warranty details..."></textarea>
+          </div>
+
+          <!-- Drag & Drop Image Upload Area -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Product Image</label>
+            <div id="drop-zone" class="border-2 border-dashed border-slate-300 rounded-lg p-4 text-center cursor-pointer hover:border-red-600 transition-all bg-slate-50">
+              <i class="fa-solid fa-cloud-arrow-up text-2xl text-slate-400 mb-1"></i>
+              <p class="text-xs text-slate-600">Drag & Drop image here or <span class="text-red-700 font-bold">Browse</span></p>
+              <input type="file" id="p-image-file" accept="image/*" class="hidden" onchange="handleFileSelect(event)">
+            </div>
+            <p id="image-preview-name" class="text-[10px] text-emerald-600 font-semibold mt-1 hidden"></p>
+          </div>
+
+          <button type="submit" class="w-full bg-red-700 hover:bg-red-800 text-white font-bold py-2.5 rounded-lg text-xs shadow-md transition-all">
+            Save Product to Store
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Inventory & Enhanced Orders Management -->
+    <div class="lg:col-span-2 space-y-6">
+      
+      <!-- Customer Orders Management (Approve/Deliver/Delete) -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <h2 class="font-bold text-slate-900 text-sm uppercase tracking-wider mb-4 flex items-center justify-between">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-receipt text-emerald-600"></i> Customer Orders Received</span>
+          <span id="orders-count" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded font-bold">0 Orders</span>
+        </h2>
+
+        <div id="orders-list" class="space-y-4">
+          <!-- Dynamic Order Cards render here -->
+        </div>
+      </div>
+
+      <!-- Inventory Management Table -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+        <h2 class="font-bold text-slate-900 text-sm uppercase tracking-wider mb-4 flex items-center justify-between">
+          <span><i class="fa-solid fa-boxes-stacked text-amber-600 mr-2"></i> Stock & Product Management</span>
+          <span id="total-items-count" class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded">0 Items</span>
+        </h2>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+                <th class="p-3">Product</th>
+                <th class="p-3">Category</th>
+                <th class="p-3">Price</th>
+                <th class="p-3">Stock</th>
+                <th class="p-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody">
+              <!-- Inventory Rows -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    let uploadedImageBase64 = "https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=500&auto=format&fit=crop";
+
+    // Drag and Drop Handling
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('p-image-file');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('border-red-600', 'bg-red-50');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('border-red-600', 'bg-red-50');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-red-600', 'bg-red-50');
+      if (e.dataTransfer.files.length > 0) {
+        processFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    function handleFileSelect(e) {
+      if (e.target.files.length > 0) {
+        processFile(e.target.files[0]);
+      }
+    }
+
+    function processFile(file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedImageBase64 = e.target.result;
+        const nameDisplay = document.getElementById('image-preview-name');
+        nameDisplay.innerText = "Selected: " + file.name;
+        nameDisplay.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Load and Render Inventory
+    function renderInventory() {
+      const products = JSON.parse(localStorage.getItem("sb_products")) || [];
+      const tbody = document.getElementById("inventory-tbody");
+      document.getElementById("total-items-count").innerText = `${products.length} Items`;
+      tbody.innerHTML = "";
+
+      products.forEach(p => {
+        tbody.innerHTML += `
+          <tr class="border-b border-slate-100 hover:bg-slate-50">
+            <td class="p-3 font-semibold flex items-center gap-2">
+              <img src="${p.img}" class="w-8 h-8 rounded object-cover border border-slate-200">
+              <span>${p.name}</span>
+            </td>
+            <td class="p-3 text-slate-500">${p.category}</td>
+            <td class="p-3 font-bold text-red-700">Rs. ${p.price.toLocaleString()}</td>
+            <td class="p-3">
+              <input type="number" value="${p.stock}" onchange="updateStock(${p.id}, this.value)" class="w-16 border border-slate-300 rounded p-1 text-center text-xs font-bold">
+            </td>
+            <td class="p-3 text-right">
+              <button onclick="deleteProduct(${p.id})" class="text-red-600 hover:text-red-800 font-bold text-xs"><i class="fa-solid fa-trash"></i> Delete</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    // Add Product
+    function handleAddProduct(e) {
+      e.preventDefault();
+      const products = JSON.parse(localStorage.getItem("sb_products")) || [];
+      
+      const newProd = {
+        id: Date.now(),
+        name: document.getElementById("p-title").value,
+        category: document.getElementById("p-cat").value,
+        price: parseFloat(document.getElementById("p-price").value),
+        stock: parseInt(document.getElementById("p-stock").value),
+        desc: document.getElementById("p-desc").value,
+        img: uploadedImageBase64
+      };
+
+      products.push(newProd);
+      localStorage.setItem("sb_products", JSON.stringify(products));
+
+      alert("New Product Added Successfully!");
+      document.getElementById("add-product-form").reset();
+      document.getElementById("image-preview-name").classList.add("hidden");
+      renderInventory();
+    }
+
+    function updateStock(id, newStock) {
+      let products = JSON.parse(localStorage.getItem("sb_products")) || [];
+      let item = products.find(p => p.id === id);
+      if(item) {
+        item.stock = parseInt(newStock);
+        localStorage.setItem("sb_products", JSON.stringify(products));
+      }
+    }
+
+    function deleteProduct(id) {
+      if(confirm("Are you sure you want to delete this product?")) {
+        let products = JSON.parse(localStorage.getItem("sb_products")) || [];
+        products = products.filter(p => p.id !== id);
+        localStorage.setItem("sb_products", JSON.stringify(products));
+        renderInventory();
+      }
+    }
+
+    // Load Banner
+    function loadBanner() {
+      const banner = localStorage.getItem("sb_banner_text") || "SEASON COMING SOON!";
+      document.getElementById("banner-input").value = banner;
+    }
+
+    function updateBanner() {
+      const txt = document.getElementById("banner-input").value;
+      localStorage.setItem("sb_banner_text", txt);
+      alert("Banner updated for customer site!");
+    }
+
+    // Render Orders with Actions (Approve / Deliver / Delete)
+    function renderOrders() {
+      const orders = JSON.parse(localStorage.getItem("sb_orders")) || [];
+      const container = document.getElementById("orders-list");
+      document.getElementById("orders-count").innerText = `${orders.length} Orders`;
+      container.innerHTML = "";
+
+      if(orders.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">No customer orders received yet.</p>`;
+        return;
+      }
+
+      orders.forEach(ord => {
+        let itemsHtml = ord.items.map(i => `<li class="text-[11px] text-slate-600">${i.name} x ${i.qty} (Rs. ${i.price})</li>`).join("");
+        
+        // Status Badge Style
+        let statusBadge = '';
+        if(ord.status === 'Pending') {
+          statusBadge = `<span class="text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded border border-amber-300"><i class="fa-solid fa-clock mr-1"></i>Pending</span>`;
+        } else if(ord.status === 'Approved') {
+          statusBadge = `<span class="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded border border-blue-300"><i class="fa-solid fa-circle-check mr-1"></i>Approved</span>`;
+        } else if(ord.status === 'Delivered') {
+          statusBadge = `<span class="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded border border-emerald-300"><i class="fa-solid fa-truck-ramp-box mr-1"></i>Delivered</span>`;
+        }
+
+        container.innerHTML += `
+          <div class="border border-slate-200 rounded-lg p-4 bg-slate-50 space-y-3 shadow-sm">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="text-xs font-bold text-red-700">${ord.id}</span>
+                  ${statusBadge}
+                </div>
+                <p class="font-bold text-sm text-slate-900">${ord.customer} <span class="text-slate-500 font-normal">(${ord.phone})</span></p>
+                <p class="text-xs text-slate-600"><i class="fa-solid fa-location-dot text-slate-400 mr-1"></i>${ord.address}</p>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-black text-emerald-700">Rs. ${ord.total.toLocaleString()}</span>
+                <span class="block text-[10px] font-bold text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200 mt-1">${ord.payment}</span>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-2">
+              <span class="text-[10px] font-bold text-slate-500 uppercase">Ordered Items:</span>
+              <ul class="list-disc list-inside mt-1">${itemsHtml}</ul>
+            </div>
+
+            <!-- Action Buttons for Order Control -->
+            <div class="flex items-center justify-between border-t border-slate-200 pt-2">
+              <span class="text-[10px] text-slate-400">Date: ${ord.date}</span>
+              <div class="flex items-center gap-2">
+                ${ord.status === 'Pending' ? `
+                  <button onclick="updateOrderStatus('${ord.id}', 'Approved')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] px-2.5 py-1 rounded transition-all">
+                    <i class="fa-solid fa-check mr-1"></i> Approve
+                  </button>
+                ` : ''}
+                ${ord.status !== 'Delivered' ? `
+                  <button onclick="updateOrderStatus('${ord.id}', 'Delivered')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] px-2.5 py-1 rounded transition-all">
+                    <i class="fa-solid fa-box-check mr-1"></i> Mark Delivered
+                  </button>
+                ` : ''}
+                <button onclick="deleteOrder('${ord.id}')" class="bg-red-100 hover:bg-red-200 text-red-700 font-bold text-[11px] px-2.5 py-1 rounded transition-all">
+                  <i class="fa-solid fa-trash mr-1"></i> Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Update Order Status
+    function updateOrderStatus(orderId, newStatus) {
+      let orders = JSON.parse(localStorage.getItem("sb_orders")) || [];
+      let order = orders.find(o => o.id === orderId);
+      if(order) {
+        order.status = newStatus;
+        localStorage.setItem("sb_orders", JSON.stringify(orders));
+        renderOrders();
+      }
+    }
+
+    // Delete Order
+    function deleteOrder(orderId) {
+      if(confirm(`Are you sure you want to delete order ${orderId}?`)) {
+        let orders = JSON.parse(localStorage.getItem("sb_orders")) || [];
+        orders = orders.filter(o => o.id !== orderId);
+        localStorage.setItem("sb_orders", JSON.stringify(orders));
+        renderOrders();
+      }
+    }
+
+    // Initial Load
+    renderInventory();
+    renderOrders();
+    loadBanner();
+  </script>
+</body>
+</html>
